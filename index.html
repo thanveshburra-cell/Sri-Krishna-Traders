@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Krishna Traders</title>
+
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+
+        background-image:
+            linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+            url('images/Gemini_Generated_Image_25uvjq25uvjq25uv.png');
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+
+        min-height: 100vh;
+
+        color: white;
+        text-align: center;
+    }
+
+    /* Navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(0,0,0,0.85);
+        padding: 12px 25px;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+
+        transform: translateY(-100%);
+        animation: slideDown 0.8s ease forwards;
+    }
+
+    @keyframes slideDown {
+        to { transform: translateY(0); }
+    }
+
+    .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-left img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        transition: 0.3s;
+    }
+
+    .nav-left img:hover {
+        transform: rotate(360deg) scale(1.1);
+    }
+
+    .nav-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: white;
+    }
+
+    .nav-right {
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-right a, .nav-right button {
+        position: relative;
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+        font-size: 18px;
+        transition: 0.3s;
+        background: none;
+        border: none;
+        font-family: inherit;
+        cursor: pointer;
+    }
+
+    .nav-right a:hover, .nav-right button:hover {
+        transform: scale(1.1);
+        color: yellow;
+    }
+
+    .nav-right a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -5px;
+        width: 0%;
+        height: 2px;
+        background: yellow;
+        transition: 0.3s;
+    }
+
+    .nav-right a:hover::after {
+        width: 100%;
+    }
+
+    /* Cart button + badge */
+    .cart-btn {
+        position: relative;
+    }
+
+    .cart-badge {
+        position: absolute;
+        top: -10px;
+        right: -14px;
+        background: #ffcc00;
+        color: #111;
+        font-size: 12px;
+        font-weight: bold;
+        min-width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 4px;
+    }
+
+    .title {
+        font-size: 60px;
+        font-weight: bold;
+        color: #eee;
+        text-shadow: 4px 4px rgb(176, 127, 127);
+        margin-top: 40px;
+    }
+
+    .subtitle {
+        background: white;
+        color: #b4698c;
+        padding: 10px 20px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .products {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin: 40px 20px;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        background: #111;
+        border-radius: 20px;
+        padding: 14px;
+        width: 240px;
+        text-align: center;
+        color: white;
+        transition: 0.3s;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card:hover {
+        transform: scale(1.03);
+        background: #1a1a1a;
+        box-shadow: 0 0 15px rgba(255,255,255,0.3);
+    }
+
+    .card img {
+        width: 100%;
+        height: 150px;
+        border-radius: 15px;
+        object-fit: cover;
+    }
+
+    .card h3 {
+        margin: 12px 0 4px;
+        font-size: 19px;
+    }
+
+    .card .desc {
+        font-size: 13px;
+        color: #ccc;
+        min-height: 52px;
+        line-height: 1.4;
+        margin: 0 0 8px;
+    }
+
+    .card .price {
+        font-size: 16px;
+        font-weight: bold;
+        color: #ffcc00;
+        margin-bottom: 10px;
+    }
+
+    .qty-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .qty-row button {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid #555;
+        background: #222;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .qty-row button:hover {
+        background: #333;
+    }
+
+    .qty-row span {
+        min-width: 20px;
+        font-weight: bold;
+    }
+
+    .card-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: auto;
+    }
+
+    .btn {
+        border: none;
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn-cart {
+        background: #333;
+        color: #ffcc00;
+        border: 1px solid #ffcc00;
+    }
+
+    .btn-cart:hover {
+        background: #ffcc00;
+        color: #111;
+    }
+
+    .btn-buy {
+        background: #ffcc00;
+        color: #111;
+    }
+
+    .btn-buy:hover {
+        background: #e6b800;
+    }
+
+    /* Address box */
+    .address-box {
+        margin: 40px auto 20px;
+        background: rgba(255, 255, 0, 0.9);
+        color: black;
+        padding: 20px;
+        width: 300px;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    /* Contact section */
+    .contact-section {
+        margin: 20px auto 50px;
+        background: rgba(0,0,0,0.75);
+        width: 320px;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .contact-section h3 {
+        margin: 0 0 12px;
+        color: #ffcc00;
+    }
+
+    .contact-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .contact-links a {
+        color: white;
+        text-decoration: none;
+        background: #222;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: 0.2s;
+    }
+
+    .contact-links a:hover {
+        background: #ffcc00;
+        color: #111;
+    }
+
+    /* Cart drawer */
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        z-index: 90;
+    }
+
+    .overlay.open {
+        display: block;
+    }
+
+    .cart-drawer {
+        position: fixed;
+        top: 0;
+        right: -360px;
+        width: 340px;
+        max-width: 90vw;
+        height: 100%;
+        background: #161616;
+        z-index: 100;
+        transition: right 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.6);
+    }
+
+    .cart-drawer.open {
+        right: 0;
+    }
+
+    .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 18px;
+        border-bottom: 1px solid #333;
+    }
+
+    .cart-header h3 {
+        margin: 0;
+        color: #ffcc00;
+    }
+
+    .cart-header button {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    .cart-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 10px 18px;
+    }
+
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #292929;
+        gap: 8px;
+    }
+
+    .cart-item-name {
+        font-size: 14px;
+        flex: 1;
+    }
+
+    .cart-item-price {
+        font-size: 13px;
+        color: #aaa;
+    }
+
+    .cart-item-qty {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .cart-item-qty button {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1px solid #555;
+        background: #222;
+        color: white;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .remove-btn {
+        background: none;
+        border: none;
+        color: #ff6b6b;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .empty-cart {
+        color: #888;
+        text-align: center;
+        margin-top: 30px;
+        font-size: 14px;
+    }
+
+    .cart-footer {
+        padding: 16px 18px;
+        border-top: 1px solid #333;
+    }
+
+    .cart-total {
+        display: flex;
+        justify-content: space-between;
+        font-weight: bold;
+        margin-bottom: 12px;
+        font-size: 16px;
+    }
+
+    .cart-footer .btn {
+        width: 100%;
+        margin-bottom: 8px;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .btn-whatsapp {
+        background: #25D366;
+        color: #111;
+    }
+
+    .btn-whatsapp:hover {
+        background: #1ebc59;
+    }
+
+    .btn-clear {
+        background: transparent;
+        color: #999;
+        border: 1px solid #444;
+    }
+
+    .btn-clear:hover {
+        color: white;
+        border-color: #777;
+    }
+
+    .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: #ffcc00;
+        color: #111;
+        padding: 10px 18px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 14px;
+        opacity: 0;
+        transition: 0.3s;
+        z-index: 200;
+        pointer-events: none;
+    }
+
+    .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    /* Product detail modal (brands + ordering) */
+    .product-modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.95);
+        width: 400px;
+        max-width: 90vw;
+        max-height: 82vh;
+        background: #161616;
+        border-radius: 16px;
+        z-index: 110;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.25s ease;
+    }
+
+    .product-modal.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .product-modal-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 6px 18px 18px;
+    }
+
+    .brand-card {
+        background: #1f1f1f;
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 12px;
+    }
+
+    .brand-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        gap: 10px;
+    }
+
+    .brand-card-name {
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    .brand-card-price {
+        color: #ffcc00;
+        font-weight: bold;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .brand-card-buttons {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .brand-card-buttons .btn {
+        flex: 1;
+        padding: 8px;
+        font-size: 13px;
+    }
+
+</style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <div class="navbar">
+
+        <div class="nav-left">
+            <img src="images/download.jpg">
+            <div class="nav-title">Sri Krishna Traders</div>
+        </div>
+
+        <div class="nav-right">
+            <a href="#top">🏠 Home</a>
+            <a href="#contact">📞 Contact</a>
+            <button class="cart-btn" onclick="openCart()">
+                🛒 Cart
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+
+    </div>
+
+    <a id="top"></a>
+
+    <!-- Title -->
+    <div class="title">SRI KRISHNA TRADERS</div>
+
+    <!-- Subtitle -->
+    <div class="subtitle">
+        Available here: Cement, Iron, Pipes &amp; Roofing Sheets
+    </div>
+
+    <!-- Products Section -->
+    <div class="products" id="products">
+        <!-- Cards are rendered by JS using the PRODUCTS array below -->
+    </div>
+
+    <!-- Address Box -->
+    <div class="address-box">
+        📍 Opposite State Bank <br>
+        Ulavapadu
+    </div>
+
+    <!-- Contact Section -->
+    <div class="contact-section" id="contact">
+        <h3>Contact Us</h3>
+        <div class="contact-links">
+            <a id="callLink" href="#">📞 Call</a>
+            <a id="waLink" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- Cart overlay + drawer -->
+    <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button onclick="closeCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn btn-whatsapp" onclick="orderViaWhatsApp()">Order via WhatsApp</button>
+            <button class="btn btn-clear" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Product detail modal overlay + panel -->
+    <div class="overlay" id="productOverlay" onclick="closeProductModal()"></div>
+
+    <div class="product-modal" id="productModal">
+        <div class="cart-header">
+            <h3 id="modalProductName">Product</h3>
+            <button onclick="closeProductModal()">&times;</button>
+        </div>
+        <div class="product-modal-body" id="modalBrandList"></div>
+    </div>
+
+<script>
+    /* =========================================================
+       EDIT ME: phone number for Call / WhatsApp ordering.
+
+       PHONE_DISPLAY -> shown to customers (can have spaces / +)
+       PHONE_TEL     -> used in tel: link (can have + and spaces,
+                        browsers/phones handle this fine)
+       PHONE_WA      -> used in wa.me link. MUST be digits only:
+                        country code + number, NO "+", NO spaces,
+                        NO dashes. e.g. India number 72888 49688
+                        with country code 91 -> "917288849688"
+
+       A wa.me link with a space or "+" in the number will not
+       resolve and WhatsApp will show a 404 / "page not found"
+       page instead of opening a chat. That was the bug here.
+       ========================================================= */
+    const PHONE_DISPLAY = "+91 72888 49688";   // shown to customers
+    const PHONE_TEL     = "+917288849688";     // used in tel: link
+    const PHONE_WA      = "917288849688";      // used in wa.me link (digits only, no +, no spaces)
+
+    /* =========================================================
+       EDIT ME: product list. Update names, descriptions, image
+       paths and units to match your actual stock.
+
+       Each product has a "brands" list. Each brand has a "types"
+       list — most brands just need one type (e.g. "Standard"),
+       but for items like Cement where a brand offers OPC and PPC
+       at different prices, add both types with their own price.
+       ========================================================= */
+    const PRODUCTS = [
+        {
+            id: "cement",
+            name: "Cement",
+            desc: "High-quality OPC & PPC cement for strong, durable construction.",
+            unit: "bag",
+            img: "images/Screenshot 2026-04-03 134943.png",
+            brands: [
+                {
+                    name: "UltraTech",
+                    types: [
+                        { type: "OPC", price: 330 },
+                        { type: "PPC", price: 285 }
+                    ]
+                },
+                {
+                    name: "KCP",
+                    types: [
+                        { type: "OPC", price: 320 },
+                        { type: "PPC", price: 275 }
+                    ]
+                },
+                {
+                    name: "Deccan",
+                    types: [
+                        { type: "Standard", price: 340 }
+                    ]
+                },
+                {
+                    name: "Sri Cement",
+                    types: [
+                        { type: "Standard", price: 320 }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "iron-rods",
+            name: "Iron Rods",
+            desc: "TMT steel rods (40 ft length), available in 8mm, 10mm, 12mm & 16mm.",
+            unit: "rod",
+            img: "images/Screenshot 2026-04-03 135559.png",
+            brands: [
+                {
+                    name: "Vizag",
+                    types: [
+                        { type: "8mm",  price: 345 },
+                        { type: "10mm", price: 540 },
+                        { type: "12mm", price: 740 },
+                        { type: "16mm", price: 1330 }
+                    ]
+                },
+                {
+                    name: "iSteel",
+                    types: [
+                        { type: "8mm",  price: 345 },
+                        { type: "10mm", price: 570 },
+                        { type: "12mm", price: 770 },
+                        { type: "16mm", price: 1390 }
+                    ]
+                },
+                {
+                    name: "Siri",
+                    types: [
+                        { type: "8mm",  price: 265 },
+                        { type: "10mm", price: 405 },
+                        { type: "12mm", price: 590 },
+                        { type: "16mm", price: 1080 }
+                    ]
+                },
+                {
+                    name: "Sugana",
+                    types: [
+                        { type: "8mm",  price: 270 },
+                        { type: "10mm", price: 410 },
+                        { type: "12mm", price: 595 },
+                        { type: "16mm", price: 1100 }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "iron-pipes",
+            name: "Iron Pipes",
+            desc: "Durable Nezone (GI) & Iron (MS) pipes suitable for plumbing and structural work.",
+            unit: "ft",
+            img: "images/Screenshot 2026-04-03 135610.png",
+            brands: [
+                {
+                    name: "",
+                    types: [
+                        { type: "Nezone", price: 92 },
+                        { type: "Iron", price: 62 }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "roofing-sheets",
+            name: "Roofing Sheets",
+            desc: "Weatherproof, rust-resistant corrugated sheets for lasting roofs.",
+            unit: "sheet",
+            img: "images/img1.png",
+            brands: [
+                {
+                    name: "Ramco",
+                    types: [
+                        { type: "5 ft",  price: 275 },
+                        { type: "6 ft",  price: 330 },
+                        { type: "8 ft",  price: 440 },
+                        { type: "10 ft", price: 550 },
+                        { type: "11 ft", price: 605 },
+                        { type: "12 ft", price: 660 }
+                    ]
+                },
+                {
+                    name: "Everest",
+                    types: [
+                        { type: "5 ft",  price: 300 },
+                        { type: "6 ft",  price: 360 },
+                        { type: "8 ft",  price: 480 },
+                        { type: "10 ft", price: 600 },
+                        { type: "11 ft", price: 660 },
+                        { type: "12 ft", price: 720 }
+                    ]
+                }
+            ]
+        }
+    ];
+
+    // ---- state ----
+    let cart = JSON.parse(localStorage.getItem("skt_cart") || "{}"); // key: "productId__brandIndex__typeIndex" -> qty
+    // Discard any cart saved under the old 2-part key format (before types were added)
+    if (Object.keys(cart).some(k => k.split("__").length !== 3)) {
+        cart = {};
+    }
+    const modalQty = {};       // per row quantity, key: same as cart key
+    let currentModalProduct = null;
+
+    function saveCart() {
+        localStorage.setItem("skt_cart", JSON.stringify(cart));
+    }
+
+    function formatRs(n) {
+        return "₹" + n.toLocaleString("en-IN");
+    }
+
+    function allPrices(p) {
+        return p.brands.flatMap(b => b.types.map(t => t.price));
+    }
+
+    // ---- render product cards ----
+    function renderProducts() {
+        const wrap = document.getElementById("products");
+        wrap.innerHTML = "";
+        PRODUCTS.forEach(p => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <img src="${p.img}" alt="${p.name}" style="cursor:pointer" onclick="openProductModal('${p.id}')">
+                <h3 style="cursor:pointer" onclick="openProductModal('${p.id}')">${p.name}</h3>
+                <p class="desc">${p.desc}</p>
+                <div class="card-buttons">
+                    <button class="btn btn-buy" onclick="openProductModal('${p.id}')">View Brands &amp; Order</button>
+                </div>
+            `;
+            wrap.appendChild(card);
+        });
+    }
+
+    function findProduct(id) {
+        return PRODUCTS.find(p => p.id === id);
+    }
+
+    function getVariant(id, brandIndex, typeIndex) {
+        const p = findProduct(id);
+        const brand = p.brands[brandIndex];
+        const type = brand.types[typeIndex];
+        return { p, brand, type };
+    }
+
+    function cartKey(id, brandIndex, typeIndex) {
+        return `${id}__${brandIndex}__${typeIndex}`;
+    }
+
+    function parseCartKey(key) {
+        const [id, brandIndex, typeIndex] = key.split("__");
+        return { id, brandIndex: Number(brandIndex), typeIndex: Number(typeIndex) };
+    }
+
+    // ---- product detail modal (brands + types + ordering) ----
+    function openProductModal(id) {
+        currentModalProduct = id;
+        const p = findProduct(id);
+        document.getElementById("modalProductName").textContent = p.name;
+        renderModalBrands(id);
+        document.getElementById("productModal").classList.add("open");
+        document.getElementById("productOverlay").classList.add("open");
+    }
+
+    function closeProductModal() {
+        document.getElementById("productModal").classList.remove("open");
+        document.getElementById("productOverlay").classList.remove("open");
+    }
+
+    function renderModalBrands(id) {
+        const p = findProduct(id);
+        const wrap = document.getElementById("modalBrandList");
+
+        wrap.innerHTML = p.brands.map((b, bi) => {
+            const rows = b.types.map((t, ti) => {
+                const qtyKey = cartKey(id, bi, ti);
+                modalQty[qtyKey] = modalQty[qtyKey] || 1;
+                const label = t.type === "Standard" ? b.name : (b.name ? `${b.name} — ${t.type}` : t.type);
+
+                return `
+                    <div class="brand-card">
+                        <div class="brand-card-top">
+                            <span class="brand-card-name">${label}</span>
+                            <span class="brand-card-price">${formatRs(t.price)} / ${p.unit}</span>
+                        </div>
+                        <div class="qty-row">
+                            <button onclick="changeModalQty('${qtyKey}', -1)">−</button>
+                            <span id="modal-qty-${qtyKey}">${modalQty[qtyKey]}</span>
+                            <button onclick="changeModalQty('${qtyKey}', 1)">+</button>
+                        </div>
+                        <div class="brand-card-buttons">
+                            <button class="btn btn-cart" onclick="addToCart('${id}', ${bi}, ${ti})">Add to Cart</button>
+                            <button class="btn btn-buy" onclick="buyNow('${id}', ${bi}, ${ti})">Buy Now</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            return rows;
+        }).join("");
+    }
+
+    function changeModalQty(qtyKey, delta) {
+        modalQty[qtyKey] = Math.max(1, (modalQty[qtyKey] || 1) + delta);
+        document.getElementById(`modal-qty-${qtyKey}`).textContent = modalQty[qtyKey];
+    }
+
+    function variantLabel(brand, type) {
+        if (type.type === "Standard") return brand.name;
+        return brand.name ? `${brand.name} ${type.type}` : type.type;
+    }
+
+    // ---- cart operations ----
+    function addToCart(id, brandIndex, typeIndex, silent) {
+        const key = cartKey(id, brandIndex, typeIndex);
+        const qty = modalQty[key] || 1;
+        cart[key] = (cart[key] || 0) + qty;
+        saveCart();
+        renderCart();
+        updateBadge();
+        if (!silent) {
+            const { p, brand, type } = getVariant(id, brandIndex, typeIndex);
+            showToast(`${variantLabel(brand, type)} ${p.name} added to cart`);
+        }
+    }
+
+    function buyNow(id, brandIndex, typeIndex) {
+        addToCart(id, brandIndex, typeIndex, true);
+        closeProductModal();
+        openCart();
+        const { p, brand, type } = getVariant(id, brandIndex, typeIndex);
+        showToast(`Ready to order ${variantLabel(brand, type)} ${p.name}`);
+    }
+
+    function changeCartQty(key, delta) {
+        if (!cart[key]) return;
+        cart[key] += delta;
+        if (cart[key] <= 0) delete cart[key];
+        saveCart();
+        renderCart();
+        updateBadge();
+    }
+
+    function removeFromCart(key) {
+        delete cart[key];
+        saveCart();
+        renderCart();
+        updateBadge();
+    }
+
+    function clearCart() {
+        cart = {};
+        saveCart();
+        renderCart();
+        updateBadge();
+    }
+
+    function cartCount() {
+        return Object.values(cart).reduce((a, b) => a + b, 0);
+    }
+
+    function cartTotalValue() {
+        return Object.entries(cart).reduce((sum, [key, qty]) => {
+            const { id, brandIndex, typeIndex } = parseCartKey(key);
+            const p = findProduct(id);
+            if (!p) return sum;
+            const { type } = getVariant(id, brandIndex, typeIndex);
+            return sum + (type.price * qty);
+        }, 0);
+    }
+
+    function updateBadge() {
+        document.getElementById("cartBadge").textContent = cartCount();
+    }
+
+    function renderCart() {
+        const itemsWrap = document.getElementById("cartItems");
+        const keys = Object.keys(cart);
+
+        if (keys.length === 0) {
+            itemsWrap.innerHTML = `<p class="empty-cart">Your cart is empty.</p>`;
+        } else {
+            itemsWrap.innerHTML = keys.map(key => {
+                const { id, brandIndex, typeIndex } = parseCartKey(key);
+                const { p, brand, type } = getVariant(id, brandIndex, typeIndex);
+                const qty = cart[key];
+                return `
+                    <div class="cart-item">
+                        <div>
+                            <div class="cart-item-name">${variantLabel(brand, type)} ${p.name}</div>
+                            <div class="cart-item-price">${formatRs(type.price)} / ${p.unit}</div>
+                        </div>
+                        <div class="cart-item-qty">
+                            <button onclick="changeCartQty('${key}', -1)">−</button>
+                            <span>${qty}</span>
+                            <button onclick="changeCartQty('${key}', 1)">+</button>
+                            <button class="remove-btn" onclick="removeFromCart('${key}')">Remove</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        document.getElementById("cartTotal").textContent = formatRs(cartTotalValue());
+    }
+
+    // ---- drawer open/close ----
+    function openCart() {
+        document.getElementById("cartDrawer").classList.add("open");
+        document.getElementById("overlay").classList.add("open");
+    }
+
+    function closeCart() {
+        document.getElementById("cartDrawer").classList.remove("open");
+        document.getElementById("overlay").classList.remove("open");
+    }
+
+    // ---- WhatsApp order ----
+    // FIX: build the message with real newlines and let
+    // encodeURIComponent() handle ALL escaping (spaces, ₹, /,
+    // parentheses, etc). Manually inserting "%0A" while leaving
+    // everything else raw was producing a malformed URL that
+    // WhatsApp couldn't resolve, which is what caused the 404.
+    function orderViaWhatsApp() {
+        const keys = Object.keys(cart);
+        if (keys.length === 0) {
+            showToast("Your cart is empty");
+            return;
+        }
+        let msg = "Hello Sri Krishna Traders, I would like to order:\n\n";
+        keys.forEach((key, index) => {
+            const { id, brandIndex, typeIndex } = parseCartKey(key);
+            const { p, brand, type } = getVariant(id, brandIndex, typeIndex);
+            const qty = cart[key];
+            const lineTotal = type.price * qty;
+            msg += `${index + 1}. ${variantLabel(brand, type)} ${p.name}\n`;
+            msg += `    Qty: ${qty} ${p.unit}${qty > 1 ? "s" : ""} x ${formatRs(type.price)} = ${formatRs(lineTotal)}\n\n`;
+        });
+        msg += `*Total: ${formatRs(cartTotalValue())}*`;
+
+        const url = `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank");
+    }
+
+    // ---- toast ----
+    let toastTimer;
+    function showToast(text) {
+        const t = document.getElementById("toast");
+        t.textContent = text;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    // ---- init ----
+    document.getElementById("callLink").href = `tel:${PHONE_TEL}`;
+    document.getElementById("callLink").textContent = `📞 Call: ${PHONE_DISPLAY}`;
+    document.getElementById("waLink").href = `https://wa.me/${PHONE_WA}`;
+    document.getElementById("waLink").textContent = `💬 WhatsApp: ${PHONE_DISPLAY}`;
+
+    renderProducts();
+    renderCart();
+    updateBadge();
+</script>
+
+</body>
+</html>
